@@ -1,8 +1,6 @@
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
-// TiDB Cloud REQUIRES TLS. Default to ON unless explicitly disabled,
-// so a missing env var can't silently produce an insecure connection.
 const useSSL = process.env.DB_SSL !== 'false';
 
 const sequelize = new Sequelize(
@@ -11,11 +9,11 @@ const sequelize = new Sequelize(
   process.env.DB_PASSWORD || '',
   {
     host: process.env.DB_HOST || 'localhost',
-    port: Number(process.env.DB_PORT || 3306),   // TiDB Cloud uses 4000
+    port: Number(process.env.DB_PORT || 3306),  
     dialect: 'mysql',
     logging: false,
     pool: {
-      max: 5,
+      max: 1,
       min: 0,
       acquire: 30000,
       idle: 10000,
