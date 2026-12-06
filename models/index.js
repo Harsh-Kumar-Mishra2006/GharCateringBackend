@@ -1,3 +1,4 @@
+//index.js
 const { sequelize } = require('../config/db');
 const User = require('./User');
 const FoodItem = require('./FoodItem');
