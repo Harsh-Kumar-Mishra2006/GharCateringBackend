@@ -9,8 +9,21 @@ const app = express();
 app.use(express.json());
 
 // CORS Configuration 
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,https://b07763f2.gharcatering.pages.dev').split(',').map(origin => origin.trim());
+const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,https://b07763f2.gharcatering.pages.dev,https://gharcatering.pages.dev').split(',').map(origin => origin.trim());
 
+// 1. Manually handle Preflight (OPTIONS) requests for Netlify
+app.options('*', (req, res) => {
+  const origin = req.headers.origin;
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.sendStatus(200); // Send OK immediately
+});
+
+// 2. Standard CORS for all other requests
 app.use(cors({
   origin: (origin, cb) => {
     if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
@@ -20,8 +33,6 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
 }));
-
-app.options('*', cors());
 
 // Routes
 app.use('/api/auth',       require('./routes/authRoutes'));
