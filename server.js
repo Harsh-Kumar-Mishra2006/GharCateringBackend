@@ -9,9 +9,7 @@ const app = express();
 app.use(express.json());
 
 // CORS Configuration 
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173' || 'https://gharcatering.pages.dev/s')
-  .split(',')
-  .map((s) => s.trim());
+const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,https://b07763f2.gharcatering.pages.dev').split(',').map(origin => origin.trim());
 
 app.use(cors({
   origin: (origin, cb) => {
