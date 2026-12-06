@@ -44,16 +44,7 @@ const PORT = process.env.PORT || 5000;
 // Export the app for Netlify
 module.exports = app;
 
-// Only run the local server if we are NOT on Netlify
+// Only run locally
 if (process.env.NODE_ENV !== 'production' && !process.env.NETLIFY) {
-  const start = async () => {
-    const ok = await testConnection();
-    if (!ok) {
-      console.error('Aborting startup — database is unreachable.');
-      process.exit(1);
-    }
-    await sequelize.sync();
-    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-  };
-  start();
+  app.listen(PORT, () => console.log(`Server running locally on port ${PORT}`));
 }
