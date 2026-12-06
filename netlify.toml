@@ -5,7 +5,6 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  # Tell Netlify to skip bundling these and just use the ones from node_modules
   external_node_modules = ["cloudinary", "multer", "multer-storage-cloudinary", "pg-hstore", "mysql2"]
   included_files = ["node_modules/mysql2/**"]
 
