@@ -1,4 +1,5 @@
 const { Sequelize } = require('sequelize');
+const mysql2 = require('mysql2');
 require('dotenv').config();
 
 const useSSL = process.env.DB_SSL !== 'false';
@@ -11,6 +12,7 @@ const sequelize = new Sequelize(
     host: process.env.DB_HOST || 'localhost',
     port: Number(process.env.DB_PORT || 3306),  
     dialect: 'mysql',
+    dialectModule: mysql2, 
     logging: false,
     pool: {
       max: 1,
