@@ -43,19 +43,19 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-const start = async () => {
-  const ok = await testConnection();
-  if (!ok) {
-    console.error('Aborting startup — database is unreachable.');
-    process.exit(1);
-  }
+// Export the app for Netlify
+module.exports = app;
 
-  if (process.env.NODE_ENV !== 'production') {
+// Only run the local server if we are NOT on Netlify
+if (process.env.NODE_ENV !== 'production' && !process.env.NETLIFY) {
+  const start = async () => {
+    const ok = await testConnection();
+    if (!ok) {
+      console.error('Aborting startup — database is unreachable.');
+      process.exit(1);
+    }
     await sequelize.sync();
-    console.log('Tables synced (create-only)');
-  }
-
-  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-};
-
-start();
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  };
+  start();
+}
